@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Dental Dr. Bravo · Aranjuez</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0C0B0A;
+  --dark:#1A1714;
+  --burdeos:#6B1A2A;
+  --burdeos2:#8B2236;
+  --lima:#8AB831;
+  --lima2:#A8D445;
+  --stone:#E8E2D8;
+  --stone2:#F4F1EB;
+  --white:#FDFCFA;
+  --gray:#7A7570;
+  --lgray:#B0AAA3;
+  --line:rgba(255,255,255,0.08);
+  --lined:rgba(0,0,0,0.1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--dark);overflow-x:hidden}
+
+/* ── GRAIN ── */
+body::before{
+  content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
+  opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;width:100%;z-index:100;
+  background:rgba(10,9,8,.96);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1280px;margin:auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.9rem 3rem;
+}
+.logo-wrap{display:flex;align-items:center;gap:.9rem}
+.logo-mark{
+  width:36px;height:36px;border-radius:4px;
+  background:var(--burdeos);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'DM Serif Display',serif;font-size:1rem;color:#fff;
+  flex-shrink:0;
+}
+.logo-text{}
+.logo-name{
+  font-family:'DM Serif Display',serif;
+  font-size:1rem;color:#fff;letter-spacing:.01em;display:block;
+}
+.logo-sub{
+  font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--lgray);display:block;margin-top:1px;
+}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{
+  font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(255,255,255,.45);text-decoration:none;font-weight:500;
+  transition:color .2s;
+}
+.nav-links a:hover{color:#fff}
+.nav-cta{
+  background:var(--lima)!important;color:var(--dark)!important;
+  padding:.5rem 1.3rem;border-radius:3px;
+  font-weight:600!important;font-size:.72rem!important;
+  transition:background .2s!important;
+}
+.nav-cta:hover{background:var(--lima2)!important}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  background:var(--dark);
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+  padding-top:62px;
+}
+
+/* Fondo textura piedra */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 70% 50%, rgba(107,26,42,.25) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 10% 20%, rgba(138,184,49,.06) 0%, transparent 60%);
+}
+
+.hero-l{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:6rem 4rem 6rem 3.5rem;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.7rem;
+  background:rgba(107,26,42,.4);
+  border:1px solid rgba(107,26,42,.6);
+  color:rgba(255,255,255,.7);
+  font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;
+  padding:.4rem .9rem;border-radius:100px;
+  margin-bottom:2.5rem;width:fit-content;
+}
+.hero-tag-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--lima);flex-shrink:0;
+  box-shadow:0 0 6px var(--lima);
+}
+.hero-h1{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(3rem,5.5vw,5.8rem);
+  font-weight:400;line-height:.92;letter-spacing:-.02em;
+  color:#fff;
+}
+.hero-h1 em{font-style:italic;color:var(--lima2)}
+.hero-h1 .indent{padding-left:3rem;display:block}
+.hero-sub{
+  margin-top:2rem;
+  font-size:.9rem;line-height:1.8;
+  color:rgba(255,255,255,.45);max-width:420px;
+}
+.hero-actions{
+  margin-top:3rem;
+  display:flex;align-items:center;gap:1.2rem;
+}
+.btn-lima{
+  background:var(--lima);color:var(--dark);
+  padding:.88rem 2.2rem;border-radius:3px;
+  font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;
+  font-weight:600;text-decoration:none;
+  transition:background .2s,transform .2s;display:inline-block;
+}
+.btn-lima:hover{background:var(--lima2);transform:translateY(-2px)}
+.btn-ghost{
+  color:rgba(255,255,255,.5);
+  font-size:.73rem;letter-spacing:.08em;text-transform:uppercase;
+  font-weight:500;text-decoration:none;
+  display:flex;align-items:center;gap:.5rem;
+  transition:color .2s,gap .2s;
+}
+.btn-ghost:hover{color:#fff;gap:.9rem}
+.btn-ghost::after{content:'→'}
+
+/* Rating strip */
+.hero-strip{
+  margin-top:4rem;
+  display:flex;align-items:center;gap:2rem;
+  padding-top:2rem;
+  border-top:1px solid var(--line);
+}
+.strip-item{text-align:center}
+.strip-num{
+  font-family:'DM Serif Display',serif;
+  font-size:1.8rem;color:#fff;line-height:1;
+}
+.strip-num span{color:var(--lima)}
+.strip-label{
+  font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.3);margin-top:.3rem;
+}
+.strip-div{width:1px;height:40px;background:var(--line)}
+
+/* Hero derecha */
+.hero-r{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:6rem 3.5rem 6rem 2rem;
+  gap:1.5rem;
+}
+
+/* Tarjeta principal */
+.hero-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line);
+  border-radius:12px;padding:2rem;
+  backdrop-filter:blur(8px);
+  transition:border-color .3s;
+}
+.hero-card:hover{border-color:rgba(138,184,49,.3)}
+.hc-tag{
+  font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--lima);margin-bottom:.8rem;
+  display:flex;align-items:center;gap:.5rem;
+}
+.hc-tag::before{content:'✦';font-size:.45rem}
+.hc-title{
+  font-family:'DM Serif Display',serif;
+  font-size:1.3rem;color:#fff;margin-bottom:.6rem;
+}
+.hc-desc{font-size:.8rem;color:rgba(255,255,255,.4);line-height:1.7}
+
+/* Tarjeta servicios fachada */
+.hero-services{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:.8rem;
+}
+.hs-item{
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--line);border-radius:8px;
+  padding:.9rem 1rem;
+  transition:border-color .2s,background .2s;
+}
+.hs-item:hover{border-color:rgba(107,26,42,.5);background:rgba(107,26,42,.1)}
+.hs-name{font-size:.78rem;font-weight:500;color:rgba(255,255,255,.75)}
+
+/* ── BARRA DATOS ── */
+.data-bar{
+  background:var(--burdeos);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.db-item{
+  padding:1.6rem 2rem;
+  border-right:1px solid rgba(255,255,255,.12);
+  text-align:center;
+}
+.db-item:last-child{border-right:none}
+.db-num{
+  font-family:'DM Serif Display',serif;
+  font-size:2rem;color:#fff;
+}
+.db-label{
+  font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);margin-top:.3rem;
+}
+
+/* ── SECCIONES ── */
+.s{max-width:1280px;margin:0 auto;padding:7rem 3rem}
+.s-eyebrow{
+  font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--lima);display:flex;align-items:center;gap:.7rem;
+  margin-bottom:1rem;
+}
+.s-eyebrow::before{content:'';display:block;width:20px;height:1px;background:var(--lima)}
+.s-h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(2.2rem,3.5vw,3.4rem);
+  font-weight:400;line-height:1.05;
+}
+.s-h2 em{font-style:italic;color:var(--burdeos2)}
+.s-p{font-size:.88rem;line-height:1.85;color:var(--gray);max-width:500px;margin-top:.9rem}
+
+/* ── SERVICIOS ── */
+#servicios{background:var(--stone2)}
+.srv-top{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:end;margin-bottom:4rem;
+}
+.srv-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+}
+.sc{
+  background:var(--white);
+  border:1px solid var(--lined);
+  border-radius:10px;padding:2rem 1.6rem;
+  position:relative;overflow:hidden;
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.sc::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:3px;
+  background:var(--lima);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .3s;
+}
+.sc:hover{transform:translateY(-5px);box-shadow:0 16px 48px rgba(0,0,0,.1);border-color:var(--lima)}
+.sc:hover::after{transform:scaleX(1)}
+.sc-icon{
+  width:46px;height:46px;border-radius:10px;
+  background:var(--stone);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;margin-bottom:1.2rem;
+}
+.sc-name{font-size:.9rem;font-weight:600;margin-bottom:.5rem}
+.sc-desc{font-size:.78rem;color:var(--gray);line-height:1.68}
+
+/* Bloque destacado cirugía */
+.cirugia-block{
+  grid-column:span 3;
+  background:var(--dark);
+  border-radius:10px;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;
+}
+.cb-left{
+  padding:3rem;position:relative;
+}
+.cb-left::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;bottom:0;
+  background:radial-gradient(ellipse at 0% 100%,rgba(107,26,42,.3),transparent 60%);
+}
+.cb-eyebrow{
+  font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--lima);display:flex;align-items:center;gap:.5rem;
+  margin-bottom:1.2rem;position:relative;z-index:1;
+}
+.cb-eyebrow::before{content:'✦';font-size:.45rem}
+.cb-title{
+  font-family:'DM Serif Display',serif;
+  font-size:2rem;font-style:italic;color:#fff;
+  line-height:1.15;margin-bottom:.9rem;position:relative;z-index:1;
+}
+.cb-desc{
+  font-size:.82rem;color:rgba(255,255,255,.4);
+  line-height:1.75;margin-bottom:2rem;position:relative;z-index:1;
+  max-width:340px;
+}
+.cb-link{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--lima2);text-decoration:none;font-weight:600;
+  position:relative;z-index:1;transition:gap .2s;
+}
+.cb-link:hover{gap:1rem}
+.cb-link::after{content:'→'}
+.cb-right{
+  background:linear-gradient(135deg,#1E1A14,#120E0A);
+  display:flex;align-items:center;justify-content:center;
+  padding:3rem;
+  position:relative;overflow:hidden;
+}
+.cb-right::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 50%,rgba(138,184,49,.06),transparent 70%);
+}
+.cb-tech-list{position:relative;z-index:1;display:flex;flex-direction:column;gap:.8rem;width:100%}
+.cb-tech-item{
+  display:flex;align-items:center;gap:.8rem;
+  padding:.8rem 1rem;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:6px;
+}
+.cb-tech-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--lima);flex-shrink:0;
+  box-shadow:0 0 6px var(--lima);
+}
+.cb-tech-name{font-size:.8rem;color:rgba(255,255,255,.65);font-weight:500}
+
+/* ── ABOUT ── */
+#about{background:var(--dark)}
+.about-layout{
+  display:grid;grid-template-columns:5fr 7fr;
+  gap:6rem;align-items:center;
+}
+.about-l{}
+.about-years{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(5rem,9vw,9rem);
+  color:var(--burdeos2);line-height:.85;
+  opacity:.3;
+}
+.about-l-content{margin-top:-2rem;position:relative;z-index:1}
+.about-quote{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(1.5rem,2.5vw,2.2rem);
+  font-style:italic;color:#fff;
+  line-height:1.4;margin-bottom:2rem;
+  padding-left:1.5rem;
+  border-left:3px solid var(--burdeos2);
+}
+.about-desc{
+  font-size:.85rem;color:rgba(255,255,255,.4);
+  line-height:1.85;
+}
+.about-r{display:flex;flex-direction:column;gap:1.5rem}
+.about-card{
+  display:flex;gap:1.2rem;
+  padding:1.5rem;
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--line);border-radius:10px;
+  transition:border-color .25s,background .25s;
+}
+.about-card:hover{border-color:rgba(138,184,49,.3);background:rgba(138,184,49,.04)}
+.about-card-icon{
+  width:44px;height:44px;border-radius:8px;
+  background:rgba(107,26,42,.3);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.about-card-title{font-size:.88rem;font-weight:600;color:#fff;margin-bottom:.4rem}
+.about-card-desc{font-size:.78rem;color:rgba(255,255,255,.38);line-height:1.7}
+
+/* Foto Dr */
+.about-foto{
+  background:linear-gradient(160deg,#2A2420,#1A1410);
+  border-radius:10px;overflow:hidden;
+  position:relative;padding:2rem;
+  display:flex;align-items:flex-end;min-height:220px;
+}
+.about-foto::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 20%,rgba(107,26,42,.2),transparent 60%);
+}
+.about-foto-content{position:relative;z-index:1}
+.about-foto-name{
+  font-family:'DM Serif Display',serif;
+  font-size:1.3rem;color:#fff;
+}
+.about-foto-role{font-size:.72rem;color:rgba(255,255,255,.35);margin-top:.2rem}
+.about-foto-badge{
+  position:absolute;top:1.5rem;right:1.5rem;z-index:2;
+  background:var(--burdeos);border-radius:6px;
+  padding:.6rem .9rem;text-align:center;
+}
+.about-foto-badge-num{
+  font-family:'DM Serif Display',serif;
+  font-size:1.6rem;color:#fff;line-height:1;
+}
+.about-foto-badge-label{
+  font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);
+}
+
+/* ── TESTIMONIOS ── */
+#testi{background:var(--stone2)}
+.testi-layout{
+  display:grid;grid-template-columns:1fr 2fr;
+  gap:5rem;align-items:start;
+}
+.testi-left{}
+.testi-rating-big{
+  font-family:'DM Serif Display',serif;
+  font-size:5rem;color:var(--dark);line-height:1;margin-bottom:.5rem;
+}
+.testi-rating-stars{color:#F5A623;font-size:1.2rem;margin-bottom:.5rem}
+.testi-rating-count{font-size:.82rem;color:var(--gray)}
+.testi-right{
+  display:flex;flex-direction:column;gap:1.5rem;
+}
+.tc{
+  background:var(--white);border:1px solid var(--lined);
+  border-radius:10px;padding:2rem;
+  transition:transform .25s,box-shadow .25s;
+}
+.tc:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.tc-stars{color:#F5A623;font-size:.82rem;letter-spacing:2px;margin-bottom:1rem}
+.tc-text{
+  font-family:'DM Serif Display',serif;
+  font-size:.95rem;font-style:italic;
+  color:var(--dark);line-height:1.7;margin-bottom:1.5rem;
+}
+.tc-author{display:flex;align-items:center;gap:.8rem}
+.tc-av{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--burdeos),var(--burdeos2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:700;color:#fff;flex-shrink:0;
+}
+.tc-name{font-size:.8rem;font-weight:600}
+.tc-loc{font-size:.7rem;color:var(--lgray)}
+
+/* ── CONTACTO ── */
+#contacto{background:var(--dark)}
+.contacto-top{
+  background:var(--burdeos);
+  border-radius:10px;padding:2.5rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:5rem;
+}
+.ct-text{
+  font-family:'DM Serif Display',serif;
+  font-size:1.7rem;color:#fff;
+}
+.ct-text em{font-style:italic;opacity:.7}
+.ct-btn{
+  background:#fff;color:var(--burdeos);
+  padding:.85rem 2.2rem;border-radius:3px;
+  font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;
+  font-weight:700;text-decoration:none;white-space:nowrap;
+  transition:background .2s;display:inline-block;
+}
+.ct-btn:hover{background:var(--stone)}
+.contacto-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;
+}
+.ci{display:flex;flex-direction:column;gap:1rem}
+.ci-item{
+  display:flex;align-items:center;gap:1rem;
+  padding:1.1rem 1.3rem;
+  border:1px solid var(--line);border-radius:8px;
+  transition:border-color .2s;
+}
+.ci-item:hover{border-color:rgba(138,184,49,.35)}
+.ci-ico{
+  width:38px;height:38px;border-radius:8px;
+  background:rgba(255,255,255,.05);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.ci-label{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.15rem}
+.ci-val{font-size:.88rem;font-weight:500;color:#fff}
+
+/* Form */
+.fw{
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--line);border-radius:10px;padding:2.5rem;
+}
+.fw-title{
+  font-family:'DM Serif Display',serif;
+  font-size:1.4rem;font-style:italic;color:#fff;margin-bottom:2rem;
+}
+.fg{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.9rem}
+.fl{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.fi,.fs,.ft{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:6px;padding:.8rem 1rem;
+  color:#fff;font-size:.88rem;
+  font-family:'DM Sans',sans-serif;outline:none;width:100%;
+  transition:border-color .2s;
+}
+.fi::placeholder,.ft::placeholder{color:rgba(255,255,255,.2)}
+.fi:focus,.fs:focus,.ft:focus{border-color:rgba(138,184,49,.5)}
+.fs{cursor:pointer}
+.fs option{background:var(--dark)}
+.ft{resize:none;height:90px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.btn-sub{
+  width:100%;background:var(--lima);color:var(--dark);
+  border:none;border-radius:6px;padding:1rem;
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;
+  margin-top:.5rem;transition:background .2s;
+}
+.btn-sub:hover{background:var(--lima2)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--black);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.8rem 3rem;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.f-logo{
+  font-family:'DM Serif Display',serif;
+  font-size:1rem;color:rgba(255,255,255,.4);
+}
+.f-copy{font-size:.68rem;color:rgba(255,255,255,.18)}
+.f-links{display:flex;gap:1.5rem}
+.f-links a{font-size:.67rem;color:rgba(255,255,255,.2);text-decoration:none;transition:color .2s}
+.f-links a:hover{color:var(--lima2)}
+
+/* ── WA ── */
+.wa{
+  position:fixed;bottom:2rem;right:2rem;z-index:200;
+  width:50px;height:50px;border-radius:50%;background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.35rem;text-decoration:none;
+  box-shadow:0 4px 20px rgba(37,211,102,.3);transition:transform .2s;
+}
+.wa:hover{transform:scale(1.08)}
+
+/* ── REVEAL ── */
+.r{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.r.on{opacity:1;transform:none}
+.r1{transition-delay:.08s}.r2{transition-delay:.16s}.r3{transition-delay:.24s}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr}.hero-r{display:none}
+  .nav-links a:not(.nav-cta){display:none}
+  .data-bar{grid-template-columns:1fr 1fr}
+  .srv-top,.about-layout,.contacto-layout,.testi-layout{grid-template-columns:1fr;gap:3rem}
+  .srv-grid{grid-template-columns:1fr 1fr}
+  .cirugia-block{grid-column:span 2;grid-template-columns:1fr}
+  .cb-right{display:none}
+  .contacto-top{flex-direction:column;gap:1.5rem;text-align:center}
+  footer{flex-direction:column;gap:1rem;text-align:center}
+  .fr{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo-wrap">
+      <div class="logo-mark">B</div>
+      <div class="logo-text">
+        <span class="logo-name">Dr. Bravo</span>
+        <span class="logo-sub">Clínica Dental · Aranjuez</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#about">La clínica</a>
+      <a href="#testi">Opiniones</a>
+      <a href="#contacto" class="nav-cta">Pedir cita</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-l">
+    <div class="hero-tag">
+      <div class="hero-tag-dot"></div>
+      35 años en Aranjuez · Primeras visitas gratuitas
+    </div>
+    <h1 class="hero-h1">
+      Clínica<span class="indent"><em>Dental</em></span>Dr. Bravo
+    </h1>
+    <p class="hero-sub">Los mejores profesionales con más de 35 años de trayectoria en Aranjuez. Técnicas y aparatología de vanguardia. Trato exquisito.</p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-lima">Primera visita gratis</a>
+      <a href="#servicios" class="btn-ghost">Ver tratamientos</a>
+    </div>
+    <div class="hero-strip">
+      <div class="strip-item">
+        <div class="strip-num">35<span>+</span></div>
+        <div class="strip-label">Años de experiencia</div>
+      </div>
+      <div class="strip-div"></div>
+      <div class="strip-item">
+        <div class="strip-num">4<span>.8</span></div>
+        <div class="strip-label">Valoración Google</div>
+      </div>
+      <div class="strip-div"></div>
+      <div class="strip-item">
+        <div class="strip-num">93<span>+</span></div>
+        <div class="strip-label">Reseñas verificadas</div>
+      </div>
+      <div class="strip-div"></div>
+      <div class="strip-item">
+        <div class="strip-num">0<span>€</span></div>
+        <div class="strip-label">Primera visita</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="hero-card">
+      <div class="hc-tag">Cirugía avanzada</div>
+      <div class="hc-title">Tecnología de diagnóstico 3D</div>
+      <div class="hc-desc">Escáner intraoral y planificación digital para los tratamientos más complejos. Resultados predecibles y precisos.</div>
+    </div>
+    <div class="hero-services">
+      <div class="hs-item"><div class="hs-name">Cirugía avanzada</div></div>
+      <div class="hs-item"><div class="hs-name">Ortodoncia</div></div>
+      <div class="hs-item"><div class="hs-name">Implantes</div></div>
+      <div class="hs-item"><div class="hs-name">Estética dental</div></div>
+      <div class="hs-item"><div class="hs-name">Odontopediatría</div></div>
+      <div class="hs-item"><div class="hs-name">Prótesis</div></div>
+    </div>
+    <div class="hero-card" style="background:rgba(107,26,42,.15);border-color:rgba(107,26,42,.35);">
+      <div class="hc-tag" style="color:rgba(255,255,255,.5);">Ubicación</div>
+      <div class="hc-title" style="font-size:1rem;">C. de las Infantas, 15 · 28300 Aranjuez</div>
+      <div class="hc-desc">918 75 41 58 · <span style="color:var(--lima2)">drbravoaranjuez.com</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA BAR -->
+<div class="data-bar">
+  <div class="db-item"><div class="db-num">+35</div><div class="db-label">Años en Aranjuez</div></div>
+  <div class="db-item"><div class="db-num">4.8★</div><div class="db-label">Nota en Google</div></div>
+  <div class="db-item"><div class="db-num">100%</div><div class="db-label">Primeras visitas gratuitas</div></div>
+  <div class="db-item"><div class="db-num">24h</div><div class="db-label">Atención urgencias</div></div>
+</div>
+
+<!-- SERVICIOS -->
+<section id="servicios" style="background:var(--stone2)">
+  <div class="s">
+    <div class="srv-top r">
+      <div>
+        <div class="s-eyebrow">Tratamientos</div>
+        <h2 class="s-h2">Odontología<br><em>integral</em> y avanzada</h2>
+      </div>
+      <p class="s-p" style="margin-top:0">Desde la odontología general hasta las intervenciones más complejas. Todo bajo el mismo techo, con la misma exigencia.</p>
+    </div>
+    <div class="srv-grid r r1">
+      <div class="sc"><div class="sc-icon">🦷</div><div class="sc-name">Odontología general</div><div class="sc-desc">Revisiones, limpiezas, empastes y extracciones. Base de una boca sana para toda la familia.</div></div>
+      <div class="sc"><div class="sc-icon">📐</div><div class="sc-name">Ortodoncia</div><div class="sc-desc">Brackets metálicos, de zafiro e invisible. Corregimos la mordida en adultos y niños.</div></div>
+      <div class="sc"><div class="sc-icon">🔩</div><div class="sc-name">Implantes</div><div class="sc-desc">Implantes de titanio con planificación 3D. La solución más natural para dientes perdidos.</div></div>
+      <div class="sc"><div class="sc-icon">✨</div><div class="sc-name">Estética dental</div><div class="sc-desc">Blanqueamiento, carillas y diseño de sonrisa. Resultados naturales y duraderos.</div></div>
+      <div class="sc"><div class="sc-icon">👶</div><div class="sc-name">Odontopediatría</div><div class="sc-desc">Dentista especializado en niños. Creamos experiencias positivas desde el principio.</div></div>
+      <div class="sc"><div class="sc-icon">🦴</div><div class="sc-name">Prótesis dental</div><div class="sc-desc">Prótesis fijas, removibles e implantosoportadas. Funcionalidad y estética en equilibrio.</div></div>
+      <div class="cirugia-block">
+        <div class="cb-left">
+          <div class="cb-eyebrow">Especialidad avanzada</div>
+          <div class="cb-title">Cirugía Avanzada<br>& Diagnóstico 3D</div>
+          <p class="cb-desc">Tecnología de escáner intraoral y planificación digital. Tratamos los casos más complejos con la precisión que merecen.</p>
+          <a href="#contacto" class="cb-link">Solicitar valoración</a>
+        </div>
+        <div class="cb-right">
+          <div class="cb-tech-list">
+            <div class="cb-tech-item"><div class="cb-tech-dot"></div><div class="cb-tech-name">Escáner intraoral 3D</div></div>
+            <div class="cb-tech-item"><div class="cb-tech-dot"></div><div class="cb-tech-name">Planificación digital implantes</div></div>
+            <div class="cb-tech-item"><div class="cb-tech-dot"></div><div class="cb-tech-name">Cirugía guiada por ordenador</div></div>
+            <div class="cb-tech-item"><div class="cb-tech-dot"></div><div class="cb-tech-name">Radiología digital de baja dosis</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--dark)">
+  <div class="s">
+    <div class="about-layout">
+      <div class="r">
+        <div class="about-years">35</div>
+        <div class="about-l-content">
+          <div class="s-eyebrow">Quiénes somos</div>
+          <blockquote class="about-quote">"Más de 35 años siendo la clínica de referencia para las familias de Aranjuez."</blockquote>
+          <p class="about-desc">El Dr. Bravo y su equipo combinan décadas de experiencia clínica con la tecnología más avanzada. Cada paciente recibe una atención completamente personalizada, desde el diagnóstico hasta el seguimiento.</p>
+        </div>
+      </div>
+      <div class="r r1">
+        <div class="about-foto">
+          <div class="about-foto-content">
+            <div class="about-foto-name">Dr. Bravo</div>
+            <div class="about-foto-role">Director clínico · Aranjuez, Madrid</div>
+          </div>
+          <div class="about-foto-badge">
+            <div class="about-foto-badge-num">35</div>
+            <div class="about-foto-badge-label">años</div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🔬</div>
+          <div>
+            <div class="about-card-title">Tecnología de vanguardia</div>
+            <div class="about-card-desc">Las técnicas y aparatología más avanzada. Diagnóstico 3D, escáner intraoral y planificación digital.</div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🤝</div>
+          <div>
+            <div class="about-card-title">Trato exquisito</div>
+            <div class="about-card-desc">Cada paciente es tratado como merece. Escucha activa, explicación clara y acompañamiento en cada paso.</div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">♿</div>
+          <div>
+            <div class="about-card-title">Clínica accesible</div>
+            <div class="about-card-desc">Acceso para sillas de ruedas, espacio adaptado y zona de espera cómoda para toda la familia.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testi" style="background:var(--stone2)">
+  <div class="s">
+    <div class="testi-layout r">
+      <div>
+        <div class="s-eyebrow">Opiniones</div>
+        <div class="testi-rating-big">4.8</div>
+        <div class="testi-rating-stars">★★★★★</div>
+        <div class="testi-rating-count">Basado en 93 reseñas de Google</div>
+        <br><br>
+        <p class="s-p" style="max-width:280px">La clínica dental de referencia en Aranjuez desde hace más de tres décadas.</p>
+      </div>
+      <div class="testi-right r r1">
+        <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Qué puedo decir después de tantos años de confianza en la clínica de Doctor Bravo CHEMA es el mejor y allí me siento muy a gusto por su profesionalidad y la tranquilidad que transmite. También hago mención a la amabilidad de las enfermeras que trabajan allí les doy 10 en todo."</p><div class="tc-author"><div class="tc-av">MP</div><div><div class="tc-name">Marijose</div><div class="tc-loc">Aranjuez · 2026</div></div></div></div>
+        <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Excelente servicio toda mi empresa está en la clínica hicimos un acuerdo corporativo y la verdad muy contentos lo recomiendo."</p><div class="tc-author"><div class="tc-av">JR</div><div><div class="tc-name">Creativos G.G</div><div class="tc-loc">Aranjuez · 2025</div></div></div></div>
+        <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Estoy muy contento con la dra.Ana Corrales y todo el quipo.Todo el proceso perfecto y muy rápido.Profesionales de toda la vida aquí en Aranjuez.Muy contento con los resultados."</p><div class="tc-author"><div class="tc-av">AL</div><div><div class="tc-name">Jose Gomez Castellanos</div><div class="tc-loc">Aranjuez · 2026</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" style="background:var(--dark)">
+  <div class="s">
+    <div class="contacto-top r">
+      <div class="ct-text">Primera visita <em>completamente gratuita</em></div>
+      <a href="tel:918754158" class="ct-btn">Llamar: 918 75 41 58</a>
+    </div>
+    <div class="contacto-layout">
+      <div class="r r1">
+        <div class="s-eyebrow" style="--lima:#8AB831">Contacto</div>
+        <h2 class="s-h2" style="color:#fff;margin-bottom:2rem">Pide tu <em style="color:var(--lima2)">cita</em></h2>
+        <div class="ci">
+          <div class="ci-item"><div class="ci-ico">📍</div><div><div class="ci-label">Dirección</div><div class="ci-val">C. de las Infantas, 15 · 28300 Aranjuez</div></div></div>
+          <div class="ci-item"><div class="ci-ico">📞</div><div><div class="ci-label">Teléfono</div><div class="ci-val">918 75 41 58</div></div></div>
+          <div class="ci-item"><div class="ci-ico">🕐</div><div><div class="ci-label">Horario</div><div class="ci-val">Lunes a Viernes · 9:00 – 20:00</div></div></div>
+          <div class="ci-item" style="cursor:pointer" onclick="window.open('https://wa.me/34918754158','_blank')"><div class="ci-ico">💬</div><div><div class="ci-label">WhatsApp</div><div class="ci-val" style="color:var(--lima2)">Escríbenos ahora →</div></div></div>
+        </div>
+      </div>
+      <div class="fw r r2">
+        <div class="fw-title">Solicitar cita online</div>
+        <div class="fr">
+          <div class="fg"><label class="fl">Nombre</label><input class="fi" type="text" placeholder="Tu nombre"></div>
+          <div class="fg"><label class="fl">Teléfono</label><input class="fi" type="tel" placeholder="918 75 41 58"></div>
+        </div>
+        <div class="fg"><label class="fl">Tratamiento de interés</label><select class="fs"><option value="">¿Qué tratamiento te interesa?</option><option>Primera visita gratuita</option><option>Revisión y limpieza</option><option>Ortodoncia</option><option>Implantes dentales</option><option>Cirugía avanzada</option><option>Blanqueamiento</option><option>Odontopediatría</option><option>Prótesis dental</option><option>Urgencia dental</option></select></div>
+        <div class="fg"><label class="fl">Mensaje (opcional)</label><textarea class="ft" placeholder="Cuéntanos en qué podemos ayudarte…"></textarea></div>
+        <button class="btn-sub" onclick="this.textContent='✓ Solicitud enviada — te llamamos pronto'">Solicitar cita</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">Dr. Bravo · Clínica Dental</div>
+  <div class="f-copy">© 2025 Clínica Dental Dr. Bravo · C. de las Infantas 15, Aranjuez</div>
+  <div class="f-links"><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Cookies</a></div>
+</footer>
+
+<a class="wa" href="https://wa.me/34918754158" target="_blank">💬</a>
+
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')})},{threshold:.08});
+document.querySelectorAll('.r').forEach(x=>obs.observe(x));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}})});
+</script>
+</body>
+</html>
